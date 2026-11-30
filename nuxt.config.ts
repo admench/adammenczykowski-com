@@ -32,6 +32,13 @@ export default defineNuxtConfig({
     }
   },
 
+  runtimeConfig: {
+    nightmailApiKey: '',
+    nightmailFrom: '',
+    newsletterSecret: '',
+    newsletterOrigin: 'https://adammenczykowski.com'
+  },
+
   compatibilityDate: '2026-06-30',
 
   nitro: {
@@ -46,6 +53,12 @@ export default defineNuxtConfig({
       crawlLinks: true
     },
     routeRules: {
+      '/newsletter/confirm': {
+        headers: {
+          'cache-control': 'no-store',
+          'referrer-policy': 'no-referrer'
+        }
+      },
       '/_og/r/': {
         redirect: '/_og/r/og-preview/home'
       }

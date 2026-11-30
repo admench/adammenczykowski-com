@@ -29,7 +29,6 @@ useSeoMeta({
   description,
   ogDescription: description
 })
-
 </script>
 
 <template>
@@ -76,5 +75,6 @@ useSeoMeta({
         </Motion>
       </UBlogPosts>
     </UPageSection>
+    <NewsletterSignup />
   </UPage>
 </template>
