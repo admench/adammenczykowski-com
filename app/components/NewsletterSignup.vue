@@ -25,8 +25,8 @@ async function subscribe() {
 
 <template>
   <UPageSection
-    title="Get new posts by email"
-    description="Subscribe to receive new blog posts from Adam Menczykowski. You can unsubscribe at any time."
+    title="Letters"
+    description="Every two weeks I share one piece of writing on creativity and business."
     :ui="{ container: 'pt-0! gap-6 sm:gap-6', title: 'text-xl sm:text-2xl' }"
   >
     <form
@@ -40,8 +40,10 @@ async function subscribe() {
           autocomplete="email"
           maxlength="254"
           required
+          placeholder="your email address"
           class="w-full"
         />
+        <small>Free. Unsubscribe at any time.</small>
       </UFormField>
       <UButton
         type="submit"
