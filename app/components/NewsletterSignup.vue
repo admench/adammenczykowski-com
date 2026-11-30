@@ -26,7 +26,7 @@ async function subscribe() {
 <template>
   <UPageSection
     title="Letters"
-    description="Every two weeks I share one piece of writing on creativity and business."
+    description="Every two weeks I share one piece of writing on creativity, music, technology and business."
     :ui="{ container: 'pt-0! gap-6 sm:gap-6', title: 'text-xl sm:text-2xl' }"
   >
     <form
