@@ -34,22 +34,25 @@ async function subscribe() {
       @submit.prevent="subscribe"
     >
       <UFormField label="Email address">
-        <UInput
-          v-model="email"
-          type="email"
-          autocomplete="email"
-          maxlength="254"
-          required
-          placeholder="your email address"
-          class="w-full"
-        />
+        <div class="flex gap-2">
+          <UInput
+            v-model="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+            placeholder="your email address"
+            class="min-w-0 flex-1"
+          />
+          <UButton
+            type="submit"
+            label="Subscribe"
+            :loading="pending"
+            class="shrink-0"
+          />
+        </div>
         <small>Free. Unsubscribe at any time.</small>
       </UFormField>
-      <UButton
-        type="submit"
-        label="Subscribe"
-        :loading="pending"
-      />
       <p
         role="status"
         class="text-sm"
