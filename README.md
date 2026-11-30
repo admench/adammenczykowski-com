@@ -62,6 +62,17 @@ pnpm preview
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
 
+## Newsletter signup
+
+The blog signup uses Nuxt server routes, so deploy with `nuxt build` rather than static generation. Set these server environment variables (or copy `.env.example` to `.env` for local development):
+
+- `NUXT_NIGHTMAIL_API_KEY`: a Nightmail key with sending access for the sender domain and workspace-wide Audience & content read/write access.
+- `NUXT_NIGHTMAIL_FROM`: a sender address on your verified Nightmail domain.
+- `NUXT_NEWSLETTER_SECRET`: generate with `openssl rand -hex 32`. Changing it invalidates outstanding confirmation links.
+- `NUXT_NEWSLETTER_ORIGIN`: defaults to `https://adammenczykowski.com`. Set it to `http://localhost:3000` to test locally.
+
+Nightmail deduplicates confirmation emails per address within 15-minute windows. On Cloudflare, configure a per-IP rate limit on `POST /api/newsletter/subscribe` to limit attempts across different addresses.
+
 ## Renovate integration
 
 Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
