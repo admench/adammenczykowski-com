@@ -69,5 +69,6 @@ useSeoMeta({
       class="mt-8"
     />
     <LandingFAQ :page />
+    <NewsletterSignup />
   </UPage>
 </template>
